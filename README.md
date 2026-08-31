@@ -1,18 +1,21 @@
 <div align="center">
-    <img src="https://i.ibb.co/fGT4TWg/Xuploads.png" alt="My Image" width="400"/>
+   <a href="https://ibb.co/S9k3J2z"><img src="https://i.ibb.co/7631bHq/Xuploads-new.png" alt="Xuploads-new" border="0"></a>
 </div>
 <br>
 <div align="center">
-    <img src="https://i.ibb.co/YytB3Qk/Screenshot-2024-12-08-223014.png" alt="My Image" width="1000"/>
+    <img src="https://i.postimg.cc/DfN5j5vG/1.png" alt="new_logo" width="1000"/>
 </div>
 <div align="center">
-    <img src="https://www2.0zz0.com/2024/12/08/21/230546268.png" alt="My Image" width="1000"/>
+    <img src="https://www2.0zz0.com/2024/12/08/21/230546268.png" alt="up_page" width="1000"/>
 </div>
 <div align="center">
-    <img src="https://www2.0zz0.com/2024/12/08/21/575089408.png" alt="My Image" width="1000"/>
+    <img src="https://i.postimg.cc/XqKfYK53/image.png" alt="down_page" width="1000"/>
 </div>
 <div align="center">
-    <img src="https://www2.0zz0.com/2024/12/08/21/395214255.png" alt="My Image" width="1000"/>
+    <img src="https://i.postimg.cc/4yXKwDKd/image.png" alt="cntrl_page" width="1000"/>
+</div>
+<div align="center">
+    <img src="https://i.postimg.cc/CLXhKyFN/image.png" alt="del_page" width="1000"/>
 </div>
 # Xuploads
 -A web application built on ASP.net (VB.net), an advanced, fast and feature-rich platform that makes uploading and downloading files easy, simple, efficient and with unique and competitive features.
@@ -20,6 +23,8 @@
 ## Features
 - File uploads with expiration.
 - Password protection.
+- Hotlink protection.
+- Fully customizable UI.
 - One-time download links.
 - Direct image linking.
 - QR code generation.
@@ -39,16 +44,15 @@
 - IP banning System.
 - Limited upload space.
 - File type and size control system.
-- Bootstrap integration
+- Light/Dark theme.
 - FTP Storage integration
 - Powerful API "XUAPI (Xuploads API)"
 - Upload files from links.
 - Inactive and expired files deletation and managment.
 - Controlling Uploads.
-- Virustotal integration
-- Unwanted content monitoring.
+- Virustotal integration.
 - Adititional header and footer.
-
+- Commands executions.
 ## Introducing XUAPI
 
 XUAPI (Xuploads API) is a powerful and flexible interface designed to seamlessly integrate with the Xuploads platform. It provides programmatic access to the core functionalities of Xuploads, allowing developers and external systems to interact with files, perform operations like uploading, renaming, or retrieving file information, and manage content in a secure and efficient way.
@@ -85,9 +89,6 @@ Fully integrated with Xuploads' settings, including file size limits, allowed ex
 ## Installation
 With just a few simple steps, you can install the web app on all services and platforms that support ASP.NET.(IIS, Docker, Azure App Service, Kestrel Web Server, AWS Elastic Beanstalk, Shared Hosting, On-Premises Server)
 (!Instructions will be posted soon, stay tuned!)
-
-## Usage
-(Instructions will be posted soon, stay tuned.)
 
 ## Contributing
 Contributions are welcome! Please submit a pull request.
