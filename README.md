@@ -1,12 +1,12 @@
 <div align="center">
-   <a href="https://ibb.co/S9k3J2z"><img src="https://i.ibb.co/7631bHq/Xuploads-new.png" alt="Xuploads-new" border="0"></a>
+   <a href="https://ibb.co/S9k3J2z"><img src="https://i.ibb.co/7631bHq/Xuploads-new.png" alt="new_logo" border="0"></a>
 </div>
 <br>
 <div align="center">
-    <img src="https://i.postimg.cc/DfN5j5vG/1.png" alt="new_logo" width="1000"/>
+    <img src="https://i.postimg.cc/DfN5j5vG/1.png" alt="up_page" width="1000"/>
 </div>
 <div align="center">
-    <img src="https://www2.0zz0.com/2024/12/08/21/230546268.png" alt="up_page" width="1000"/>
+    <img src="https://i.postimg.cc/J06J4v4r/Screenshot-2026-09-11-172813.png" alt="results_page" width="1000"/>
 </div>
 <div align="center">
     <img src="https://i.postimg.cc/XqKfYK53/image.png" alt="down_page" width="1000"/>
