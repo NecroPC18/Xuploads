@@ -2,383 +2,183 @@
   <a href="https://ibb.co/S9k3J2z">
     <img src="https://i.ibb.co/7631bHq/Xuploads-new.png" alt="Xuploads">
   </a>
-
-  <p>
-    A file hosting and sharing platform built with ASP.NET (VB.NET).
-  </p>
-</div>
-
-<br>
-
-<div align="center">
-  <img src="https://i.postimg.cc/DfN5j5vG/1.png" alt="Xuploads upload page" width="1000">
+  <p>A file hosting and sharing platform built with ASP.NET and VB.NET.</p>
 </div>
 
 <div align="center">
-  <img src="https://i.postimg.cc/J06J4v4r/Screenshot-2026-09-11-172813.png" alt="Xuploads results page" width="1000">
+  <img src="https://i.postimg.cc/XNcPKJpY/image.png" alt="Xuploads default upload page" width="1000">
 </div>
 
 <div align="center">
-  <img src="https://i.postimg.cc/XqKfYK53/image.png" alt="Xuploads download page" width="1000">
+  <img src="https://i.postimg.cc/RVYLw5Q0/image.png" alt="Xuploads default upload results page" width="1000">
 </div>
 
 <div align="center">
-  <img src="https://i.postimg.cc/4yXKwDKd/image.png" alt="Xuploads control page" width="1000">
+  <img src="https://i.postimg.cc/pX3KpQR2/image.png" alt="Xuploads default download page" width="1000">
+</div>
+
+<div align="center">
+  <img src="https://i.postimg.cc/4yXKwDKd/image.png" alt="Xuploads file control page" width="1000">
 </div>
 
 <div align="center">
   <img src="https://i.postimg.cc/CLXhKyFN/image.png" alt="Xuploads delete page" width="1000">
 </div>
 
-<br>
-
 # Xuploads
 
-Xuploads is a web application for uploading, storing, sharing, downloading, and managing files.
+Xuploads is a file hosting application written in VB.NET using ASP.NET. It lets people upload files, share them through links, and manage them after upload. Users do not need to create an account to use the upload and sharing workflow.
 
-It is built with **ASP.NET and VB.NET** and provides a configurable file-hosting environment with support for different storage backends, file access controls, expiration, file management, security features, image processing, statistics, and an API for external applications.
+The application can store files locally or use a remote storage provider. Uploading, downloading, replacing, and deleting files are handled through the storage layer, so those operations do not need a separate implementation for each provider.
 
-Xuploads is designed so that the way files are stored does not have to determine how the rest of the application works. File operations are handled through a storage-provider architecture, allowing the same application to work with different storage backends.
+## Uploading
 
-## Features
+Files can be uploaded through the web interface or imported from URLs. Upload settings can be used to restrict file extensions, set size and storage limits, and define how long files remain available.
 
-### Uploading
+Other upload options include:
 
-Xuploads provides several ways to get files into the platform.
+- Multiple-file uploads.
+- Password-protected files.
+- One-time download links.
+- File descriptions and metadata.
+- Image watermarking.
+- CAPTCHA protection.
+- VirusTotal scanning and Azure AI image-safety checks, when configured.
+- Replacing an existing upload while keeping its share link.
 
-* Upload files through the web interface.
-* Upload files directly from URLs.
-* Control which file types are allowed.
-* Configure maximum file sizes.
-* Configure upload storage limits.
-* Configure file expiration.
-* Create one-time download links.
-* Apply passwords to files.
-* Control uploaded files after the upload has completed.
-* Replace existing files while keeping the same link.
-* Add descriptions and file information.
-* Apply image watermarks.
-* Protect uploads with CAPTCHA and other security mechanisms.
+The `max_uploads_count` setting controls the number of files accepted in an upload. Setting it to `0` removes that count limit.
 
-### File access
+## Sharing and access
 
-Files can be managed through several different access rules.
+A file can be shared as a normal download or with additional restrictions. Xuploads supports:
 
-* Normal downloadable files.
-* Expiring files.
-* One-time files.
-* Password-protected files.
-* Locked files.
-* Frozen files.
-* Geo-restricted files.
-* Protected direct image links.
-* Hotlink-protected files.
-* Direct delete links.
-* Customizable download links.
-* Adjustable download waiting periods.
-* QR code generation for sharing.
+- Password-protected and expiring links.
+- One-time download links.
+- Locked and frozen files.
+- Geographic restrictions.
+- Hotlink protection.
+- Protected direct-image links.
+- Direct delete links.
+- Customizable link query strings for supported control, delete, and direct-image pages.
+- Configurable download waiting periods.
+- QR codes for sharing.
 
-File access is checked on the server before the file is served. Direct image requests are also handled by the same access and file-state rules.
+Each generated one-time link has its own usage state. Using one link does not consume other one-time links created for the same file.
 
-For protected or unavailable images, Xuploads can return the corresponding status image instead of simply exposing the original file.
+Access checks are performed by the server before a file is served. Direct-image requests follow the same file restrictions; they are not an unrestricted route to the original image. When an image cannot be shown, Xuploads can return a status image instead. Direct-image links can also be included in the upload results.
 
-### File lifecycle
+## Managing files
 
-Xuploads provides controls for the entire lifetime of an uploaded file.
+After an upload, the file's control link can be used to manage its settings. Depending on the current file state, this can include changing its name or password, adjusting its expiration, locking or freezing it, replacing its contents, or deleting it.
 
-A file can be:
-
-* Uploaded.
-* Controlled.
-* Renamed.
-* Protected.
-* Frozen.
-* Unfrozen.
-* Replaced.
-* Expired.
-* Deleted.
-
-File replacement can preserve the existing link, allowing a file to be updated without changing the shared address.
-
-Expired and inactive files can also be managed through the application's management and command systems.
+Replacing a file can keep the existing share link, so people using that link do not need a new URL. Files can also expire and be handled by the application's maintenance jobs.
 
 ## Storage
 
-Xuploads is not tied to a single physical storage location.
+Xuploads uses the `IStorageProvider` interface for file operations. `StorageSelector` selects the configured provider. The supported providers are:
 
-The storage layer is built around the `IStorageProvider` interface. The application communicates with the provider rather than directly depending on a particular storage implementation.
+- Local filesystem
+- FTP
+- SFTP
+- Azure Blob Storage
 
-Supported storage backends include:
+The same application-level operations are used with these providers, including upload, download, replacement, deletion, and retrieving file information.
 
-* Local filesystem storage.
-* FTP storage.
-* SFTP storage.
-* Azure Blob Storage.
+Each uploaded file has its own storage directory and a `manifest.txt` file containing file metadata. The public file identifier is separate from the internal filename used by a storage provider.
 
-`StorageSelector` is responsible for selecting the appropriate storage provider.
+The basic file-storage process does not require a central SQL database. An optional Microsoft Access database can be used for additional records such as logs and contact information.
 
-This allows operations such as uploading, downloading, replacing, deleting, reading file information, and other storage-related operations to work without rewriting the application for every storage backend.
+## Security and scanning
 
-## Security
+Xuploads has several layers of file and upload protection:
 
-Security is built into multiple parts of the application rather than being limited to a single protection mechanism.
+- Native Xuploads CAPTCHA.
+- Google reCAPTCHA v2 and v3.
+- IP banning.
+- Password protection, expiration, and one-time access.
+- File locking and freezing.
+- Geographic restrictions and hotlink protection.
+- Protected direct-image access.
+- VirusTotal file scanning.
+- Azure AI image-safety checks.
+- AES encryption for stored files.
 
-Xuploads supports:
+VirusTotal scanning can be configured for selected file types. Azure AI image-safety checks use configurable categories and thresholds.
 
-* Password-protected files.
-* One-time access.
-* File expiration.
-* File locking.
-* File freezing.
-* Geo restrictions.
-* Hotlink protection.
-* Direct-image protection.
-* CAPTCHA.
-* Google reCAPTCHA v2 and v3.
-* Native Xuploads CAPTCHA.
-* IP banning.
-* VirusTotal integration.
-* Azure AI image safety.
-* AES encryption for stored files.
+### Encrypted files
 
-### File encryption
-
-Xuploads can encrypt files at rest using AES.
-
-Encrypted files use the **`.xeff`** format.
-
-The storage abstraction allows encrypted file operations to be handled through the same storage architecture instead of requiring the application to depend on a single filesystem implementation.
-
-### File scanning
-
-Xuploads can integrate with VirusTotal for file scanning.
-
-VirusTotal scanning can be configured according to the file types that should be checked.
-
-Images can also be processed through Azure AI image safety features with configurable safety categories and thresholds.
+Xuploads can encrypt stored files using AES-CBC. Encrypted files use the `.xeff` extension. The encryption key and IV are configured by the administrator and protected in `config.txt` using Windows DPAPI. Encrypted-file operations use the same storage-provider layer as other files.
 
 ## Image handling
 
-Images receive their own set of features in Xuploads.
+Images can be shared through direct links, subject to the same access rules as other files. Image-related features include watermarking, expiration, one-time access, protected direct-image links, and status images for unavailable or restricted content.
 
-* Direct image links.
-* Image watermarking.
-* Protected direct-image access.
-* One-time direct-image access.
-* Expiration handling for images.
-* Status images for unavailable or restricted files.
-* Image view statistics.
-* Image processing for uploaded content.
+Xuploads records image views separately from regular file views and downloads. Direct-image links are also available from the upload results.
 
-Direct image requests are not treated as an unrestricted shortcut around the normal file-access rules.
+## Administration and maintenance
 
-## File management
+The administration tools cover file and upload management, maintenance and information messages, reports, contact handling, platform and file statistics, and upload and error logs.
 
-The control system allows uploaded files to be managed after they have been created.
+Xuploads includes a command system for maintenance and storage-related work. Commands include `resync`, `resyncdb`, and `handlecorrupt`. Scheduled background tasks, including cleanup work, are handled through Hangfire.
 
-Depending on the file and its current state, administrators or authorized users can manage:
+## Configuration and time zones
 
-* File name.
-* File password.
-* Expiration.
-* File state.
-* Replacement.
-* Freeze state.
-* File deletion.
-* File access.
+Application settings are kept in the central `config.txt` file. It contains settings for storage providers, upload limits, allowed file types, expiration, CAPTCHA, encryption, security checks, image-safety options, VirusTotal, and platform messages.
 
-Xuploads also maintains information about files including identifiers, dates, sizes, upload information, source information, and storage information.
+Xuploads uses UTC internally for time-related operations. Times shown to users and administrators are converted using the configured IANA time zone.
 
-## Administration
+## Statistics and logs
 
-Xuploads includes administrative tools for operating the platform and managing uploaded content.
+Xuploads records file and platform activity. Available information includes file size, views, downloads, direct-image views, upload date, uploader, upload source, file identifier, and storage provider.
 
-Administrative functionality includes:
+Upload and error logs are available for administration and troubleshooting. Additional logging and contact records can be stored in the optional Access database.
 
-* File management.
-* Upload management.
-* Maintenance messages.
-* Information messages.
-* File reporting.
-* Contact handling.
-* File statistics.
-* Platform statistics.
-* Upload logging.
-* Error logging.
-* Command execution.
-* Background processing.
+## Frontend customization
 
-The application uses **Hangfire** for scheduled background operations.
+The frontend can be customized without moving file-access decisions into the browser. Xuploads supports:
 
-## Configuration
+- Renaming supported pages by setting their replacement names in `config.txt` (including the download, control, delete, and upload-result pages).
+- Custom query strings for supported control, delete, and direct-image links.
+- Additional header and footer content.
+- Maintenance and information messages.
+- Light and dark themes.
+- Open Graph metadata for link previews.
+- Progressive Web App (PWA) support.
+- Google Analytics and Google Translate integration.
+- UTF-8 encoding.
+- Customize the markup of web pages as needed, as long as the IDs of elements with runat="server" remain unchanged.
+The frontend receives file and platform information through defined data attributes. File-access checks remain on the server.
 
-Xuploads uses a central configuration file for application settings.
+## APIs and extensions
 
-Configuration covers areas such as:
+### XUAPI
 
-* Storage.
-* Upload limits.
-* Allowed file types.
-* Expiration behavior.
-* CAPTCHA.
-* Security options.
-* Image safety settings.
-* VirusTotal settings.
-* Platform messages.
-* Time settings.
+XUAPI is the Xuploads API. It allows external applications and services to work with files without using the web interface.
 
-Xuploads uses **UTC internally** for time-related operations. Local time is presented to administrators and users according to the configured **IANA time zone**.
+The API supports:
 
-## Statistics and information
+- Uploading files and importing them from URLs.
+- Supplying file metadata.
+- Setting passwords and expiration.
+- Renaming, replacing, and deleting files.
+- Retrieving file information.
 
-Xuploads keeps information about uploaded files and platform activity.
+It can be used for automation, custom applications, and services that need to manage files programmatically.
 
-Statistics and metadata can include:
+### Plugin API
 
-* File size.
-* File views.
-* Downloads.
-* Image views.
-* Upload date.
-* Uploader information.
-* Upload source.
-* File identifier.
-* Storage location.
-
-The platform also records upload and error information for operational purposes.
-
-## Customization
-
-The frontend is designed to be customizable without requiring the core server-side functionality to be rewritten.
-
-Xuploads supports:
-
-* Custom upload pages.
-* Custom download pages.
-* Custom file-control pages.
-* Custom links.
-* Additional header content.
-* Additional footer content.
-* Maintenance messages.
-* Information messages.
-* Light theme.
-* Dark theme.
-* UTF-8 encoding.
-
-The application exposes file and platform information to the frontend through defined data attributes, allowing the interface to be changed while keeping important security decisions on the server.
-
-## XUAPI
-
-**XUAPI (Xuploads API)** provides programmatic access to Xuploads.
-
-It allows external applications and services to interact with files without having to use the normal web interface.
-
-### Uploading
-
-XUAPI can be used to:
-
-* Upload files.
-* Upload files from URLs.
-* Provide file metadata.
-* Configure expiration.
-* Configure passwords.
-
-### File management
-
-The API can be used to:
-
-* Rename files.
-* Replace files.
-* Delete files.
-* Retrieve file information.
-
-### Integration
-
-XUAPI can be used for:
-
-* Automation.
-* Custom applications.
-* External services.
-* File-management workflows.
-* Integrations that need to interact with Xuploads programmatically.
-
-## Command system
-
-Xuploads includes a command execution system for administrative and maintenance operations.
-
-Commands can perform operations related to file storage, synchronization, corruption handling, and other application-management tasks.
-
-The command system is also used by background jobs where appropriate.
+Xuploads also provides a plugin API for extending the application. Though, it's not stable nor released yet.
 
 ## Deployment
 
-Xuploads is built for ASP.NET environments and can be deployed in environments capable of running the application.
+The current Xuploads application is built on ASP.NET and .NET Framework 4.8.1. Its documented deployment target is Windows with Internet Information Services (IIS) and the required .NET Framework runtime.
 
-Examples include:
-
-* IIS.
-* Kestrel.
-* Docker.
-* Azure App Service.
-* AWS Elastic Beanstalk.
-* Shared hosting environments supporting the required ASP.NET runtime.
-* On-premises servers.
-
-Deployment requirements and installation instructions will be documented separately.
-
-## Architecture
-
-One of the main architectural goals of Xuploads is to keep application functionality independent from the physical storage backend.
-
-The general flow is:
-
-```text
-Xuploads
-   │
-   ├── Upload
-   ├── Download
-   ├── Control
-   ├── Delete
-   ├── Replace
-   └── Commands
-          │
-          ▼
-   IStorageProvider
-          │
-          ▼
-   StorageSelector
-          │
-    ┌─────┼───────────┬─────────────┐
-    ▼     ▼           ▼             ▼
- Local   FTP         SFTP       Azure Blob
-```
-
-This allows the same file-management logic to work across different storage environments.
+This README lists IIS on Windows as the deployment target. Other hosting models are not listed here as supported deployment options.
 
 ## Contributing
 
-Xuploads is an actively developed project and contributions are welcome.
-
-Contributions can include:
-
-* Bug fixes.
-* Backend development.
-* VB.NET / ASP.NET development.
-* Frontend development.
-* JavaScript.
-* CSS.
-* Testing.
-* Documentation.
-* Feature development.
-
-Developers interested in contributing can submit pull requests or open issues for discussion.
-
-## Questions and Issues
-
-For questions, bug reports, suggestions, and development discussions, use the repository's issue tracker.
+Contributions and issue reports can be submitted through the repository's issue tracker. Relevant areas include VB.NET and ASP.NET development, frontend work, JavaScript, CSS, testing, and documentation.
 
 ## License
 
-Xuploads is licensed under the **MIT License**.
-
-See [LICENSE](./LICENSE) for the full license text.
+Xuploads is licensed under the **MIT License**. See [LICENSE](./LICENSE) for the full license text.
